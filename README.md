@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor: create, rename and edit rich-text documents, import files, share them with other users as editor or viewer, and export to Markdown.
 
-**Live demo:** _LIVE_URL_ (see [Deployment](#deployment); the free tier sleeps when idle, so the first load can take ~30 s)
+**Live demo:** https://ajaia-docs-zku1.onrender.com (see [Deployment](#deployment); the free tier sleeps when idle, so the first load can take ~30 s)
 
 ## Demo accounts
 

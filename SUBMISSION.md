@@ -1,7 +1,7 @@
 # Submission: Ajaia Docs (Full Stack Product Engineer)
 
 **Candidate:** Muhammad Jawad
-**Live app:** _LIVE_URL_
+**Live app:** https://ajaia-docs-zku1.onrender.com
 **Walkthrough video:** see `VIDEO_URL.txt`
 **Source:** this folder (also at https://github.com/shortcut-jawad/ajaia-docs)
 
