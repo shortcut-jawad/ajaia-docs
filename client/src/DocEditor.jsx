@@ -117,10 +117,15 @@ export default function DocEditor({ id, user, users }) {
   // Pick up other people's saves while we have no unsaved edits of our own.
   useEffect(() => {
     if (!doc) return undefined;
+    const busy = () => saving.current || Object.keys(pending.current).length > 0 || statusRef.current === 'conflict';
     const poll = setInterval(async () => {
-      if (saving.current || Object.keys(pending.current).length || statusRef.current === 'conflict') return;
+      if (busy()) return;
+      const startVersion = version.current;
       try {
         const fresh = await api.getDoc(id);
+        // We may have typed or saved while this was in flight. Applying it now would
+        // hide a conflict or restore older text, so drop it and let a later poll catch up.
+        if (busy() || version.current !== startVersion) return;
         if (fresh.version !== version.current || fresh.role !== doc.role) applyServerCopy(fresh);
       } catch (err) {
         if (err.status === 404) setLoadError('You no longer have access to this document.');
